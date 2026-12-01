@@ -1,0 +1,20 @@
+[MD]
+steps 1000
+stepsize 1.0
+temperature 300.0
+thermostat langevin
+
+[cut-offs]
+solute_solute 10.0
+solvent_solvent 10.0
+solute_solvent 10.0
+
+[intervals]
+output 100
+
+[files]
+topology system.json
+fep reaction.fep
+
+[lambdas]
+0.5 0.5

@@ -1,0 +1,17 @@
+{
+  "charge_source": "provisional_hypothesis",
+  "description": "Endpoint charges stay on the values in the FEP file. These overrides apply only to the associative phosphorane, with the proton still on the nucleophilic water and Asp still a carboxylate. Phosphorus is then adjusted so the molecular charge matches the reactant. Dissociative charges take the product thiolate on sulfur and put the compensating charge on phosphorus. This is a bookkeeping hypothesis so the four surfaces can be sampled. It is not a RESP or QM charge set. A free energy from these charges is not a prediction. Replace this file by writing charges_qmmm.json.",
+  "associative_q_charges": {
+    "10": -0.55,
+    "11": 1.45,
+    "12": -0.98,
+    "13": -0.98,
+    "14": -0.98,
+    "15": -0.70,
+    "16": 0.40,
+    "17": 0.42
+  },
+  "dissociative": {
+    "method": "product_sulfur_compensated_on_phosphorus"
+  }
+}

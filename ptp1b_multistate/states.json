@@ -1,0 +1,82 @@
+{
+  "state_names": ["reactant", "associative", "dissociative", "product"],
+  "roles_q_index": {
+    "asp_od1": 5,
+    "sulfur": 10,
+    "phosphorus": 11,
+    "phosphate_o1": 12,
+    "phosphate_o2": 13,
+    "phosphate_o3": 14,
+    "nucleophile_o": 15,
+    "spectator_h": 16,
+    "transferred_h": 17
+  },
+  "bond_atoms_q_index": {
+    "ps": [10, 11],
+    "po": [15, 11],
+    "oh_water": [15, 17],
+    "oh_asp": [5, 17]
+  },
+  "state_bonds": {
+    "reactant": ["ps", "oh_water"],
+    "associative": ["ps", "po", "oh_water"],
+    "dissociative": ["oh_water"],
+    "product": ["po", "oh_asp"]
+  },
+  "edges": [
+    ["reactant", "associative"],
+    ["reactant", "dissociative"],
+    ["associative", "product"],
+    ["dissociative", "product"],
+    ["reactant", "product"]
+  ],
+  "max_coupling_kcal_mol": 40.0,
+  "minimum_qmmm_frames": 16,
+  "archived_enzyme_fit_rejected": {
+    "product_shift_kcal_mol": -46.410751,
+    "constant_coupling_kcal_mol": 96.841245,
+    "reason": "Fitted to enzyme targets of 14.3 and -1.4 kcal/mol. It is not a water calibration and cannot be reused."
+  },
+  "couplings": [
+    {
+      "pair": ["reactant", "associative"],
+      "coordinates": {
+        "r_op": {"mu": 2.0, "reference": 1.9},
+        "r_ps": {"mu": 1.5, "reference": 2.2},
+        "x_proton": {"mu": 3.0, "reference": -0.7}
+      }
+    },
+    {
+      "pair": ["reactant", "dissociative"],
+      "coordinates": {
+        "r_op": {"mu": 1.0, "reference": 3.0},
+        "r_ps": {"mu": 2.0, "reference": 2.8},
+        "x_proton": {"mu": 3.0, "reference": -0.7}
+      }
+    },
+    {
+      "pair": ["associative", "product"],
+      "coordinates": {
+        "r_op": {"mu": 2.0, "reference": 1.7},
+        "r_ps": {"mu": 1.5, "reference": 2.6},
+        "x_proton": {"mu": 3.0, "reference": 0.0}
+      }
+    },
+    {
+      "pair": ["dissociative", "product"],
+      "coordinates": {
+        "r_op": {"mu": 2.0, "reference": 2.2},
+        "r_ps": {"mu": 1.0, "reference": 3.2},
+        "x_proton": {"mu": 3.0, "reference": 0.0}
+      }
+    },
+    {
+      "pair": ["reactant", "product"],
+      "coordinates": {
+        "r_op": {"mu": 1.5, "reference": 2.0},
+        "r_ps": {"mu": 1.5, "reference": 2.5},
+        "x_proton": {"mu": 2.0, "reference": 0.0}
+      }
+    }
+  ]
+}

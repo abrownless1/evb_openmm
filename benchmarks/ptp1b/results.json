@@ -1,0 +1,33 @@
+{
+  "structure": "1PTU chain A; peptide and heterogens removed",
+  "chemistry_validated": false,
+  "platform": "CPU",
+  "precision": "mixed",
+  "atoms": 40152,
+  "residues": 12095,
+  "q_atoms": 47,
+  "steps": 200,
+  "warmup": 10,
+  "native_openmm": {
+    "setup_seconds": 0.3063645828515291,
+    "seconds": 16.52367916586809,
+    "steps_per_second": 12.103841886081113,
+    "ns_per_day": 1.045771938957408
+  },
+  "evb_1_state": {
+    "setup_seconds": 0.753334749955684,
+    "seconds": 19.63330762484111,
+    "steps_per_second": 10.186770554491252,
+    "ns_per_day": 0.8801369759080442
+  },
+  "evb_2_state": {
+    "setup_seconds": 0.7759819158818573,
+    "seconds": 19.75311641697772,
+    "steps_per_second": 10.124984624102193,
+    "ns_per_day": 0.8747986715224294
+  },
+  "ratios": {
+    "two_state_vs_one_state_cost": 1.0061023233795319,
+    "two_state_vs_native_cost": 1.195442989342257
+  }
+}

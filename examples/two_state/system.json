@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "mode": "q6_compat",
+  "boundary": "vacuum",
+  "positions": [
+    [0.0, 0.0, 0.0],
+    [1.45, 0.0, 0.0],
+    [2.15, 1.15, 0.0],
+    [3.30, 1.20, 0.80]
+  ],
+  "atoms": [
+    {"name": "C1", "mass": 12.01, "charges": [-0.30, -0.10], "lj_types": ["C", "C"]},
+    {"name": "C2", "mass": 12.01, "charges": [0.30, 0.10], "lj_types": ["C", "C"]},
+    {"name": "H1", "mass": 1.008, "charges": [0.10, 0.10], "lj_types": ["H", "H"]},
+    {"name": "H2", "mass": 1.008, "charges": [-0.10, -0.10], "lj_types": ["H", "H"]}
+  ],
+  "lj_types": [
+    {"name": "C", "a": 100.0, "b": 10.0, "a14": 70.0, "b14": 7.0, "mass": 12.01},
+    {"name": "H", "a": 10.0, "b": 2.0, "a14": 7.0, "b14": 1.4, "mass": 1.008}
+  ],
+  "bonds": [
+    {
+      "atoms": [0, 1],
+      "parameters": [
+        {"force_constant": 600.0, "equilibrium": 1.40},
+        {"force_constant": 350.0, "equilibrium": 1.52, "morse_depth": 80.0}
+      ]
+    },
+    {
+      "atoms": [1, 2],
+      "parameters": [
+        {"force_constant": 300.0, "equilibrium": 1.34},
+        {"force_constant": 300.0, "equilibrium": 1.34}
+      ]
+    },
+    {
+      "atoms": [2, 3],
+      "parameters": [
+        {"force_constant": 250.0, "equilibrium": 1.40},
+        {"force_constant": 250.0, "equilibrium": 1.40}
+      ]
+    }
+  ],
+  "angles": [
+    {
+      "atoms": [0, 1, 2],
+      "parameters": [
+        {"force_constant": 70.0, "equilibrium": 2.0943951023931953},
+        {"force_constant": 70.0, "equilibrium": 2.0943951023931953}
+      ]
+    }
+  ],
+  "torsions": [
+    {
+      "atoms": [0, 1, 2, 3],
+      "parameters": [
+        {"force_constant": 0.8, "periodicity": 3, "phase": 0.0, "paths": 1.0},
+        {"force_constant": 1.1, "periodicity": 3, "phase": 0.0, "paths": 1.0}
+      ]
+    }
+  ],
+  "exclusions": [
+    [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3]],
+    [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3]]
+  ],
+  "pairs14": [
+    [[0, 3]],
+    [[0, 3]]
+  ],
+  "q_atoms": [0, 1],
+  "state_shifts": [0.0, 3.5],
+  "couplings": [
+    {
+      "states": [0, 1],
+      "atoms": [0, 1],
+      "amplitude": 18.0,
+      "mu": 0.25,
+      "reference": 1.45,
+      "eta": 0.10
+    }
+  ],
+  "nonbonded": {
+    "coulomb_constant": 332.063713299,
+    "el14_scale": 0.5,
+    "combination_rule": "geometric",
+    "electrostatics": "cutoff"
+  },
+  "metadata": {
+    "description": "Small analytic two-state Q6-style validation fixture",
+    "units": "angstrom,kcal_per_mol"
+  }
+}

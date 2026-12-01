@@ -1,0 +1,12 @@
+{
+  "water": {
+    "topology": "evb_water/wat_test.top",
+    "fep": "evb_water/PTP1B_st2.fep",
+    "role": "calibration system"
+  },
+  "enzyme": {
+    "topology": "evb_water/old_runs/run_5/wt_st2.top",
+    "fep": "evb_water/old_runs/run_5/PTP1B.fep",
+    "role": "prediction system"
+  }
+}

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+*.h5
+*.hdf5
+*.npz
+
+# Personal Q6 examples: window inputs, topologies, FEP files, restarts, and run output.
+# The small synthetic system in examples/ stays in the repo.
+evb_water/
+ptp1b_multistate/runs/
