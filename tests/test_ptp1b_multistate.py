@@ -7,11 +7,21 @@ import numpy as np
 import pytest
 
 PROTOCOL_DIRECTORY = Path(__file__).parents[1] / "ptp1b_multistate"
+WATER_INPUTS = Path(__file__).parents[1] / "evb_water"
+needs_water_system = pytest.mark.skipif(
+    not (WATER_INPUTS / "wat_test.top").is_file(),
+    reason="evb_water inputs are local and are not in the repository",
+)
+needs_enzyme_system = pytest.mark.skipif(
+    not (WATER_INPUTS / "old_runs" / "run_5" / "wt_st2.top").is_file(),
+    reason="evb_water enzyme inputs are local and are not in the repository",
+)
 sys.path.insert(0, str(PROTOCOL_DIRECTORY))
 
 import protocol  # noqa: E402
 
 
+@needs_water_system
 def test_water_four_state_bonds_and_charge() -> None:
     built = protocol.build_system("water")
     reactive = built.reactive
@@ -46,6 +56,7 @@ def test_water_four_state_bonds_and_charge() -> None:
     assert built.system.couplings == ()
 
 
+@needs_water_system
 def test_state_dependent_exclusions_use_soft_repulsion() -> None:
     built = protocol.build_system("water")
     exclusions = built.system.exclusions
@@ -64,6 +75,7 @@ def test_state_dependent_exclusions_use_soft_repulsion() -> None:
     assert geminal <= set(built.system.soft_pairs)
 
 
+@needs_water_system
 def test_close_attack_does_not_create_a_lennard_jones_wall() -> None:
     pytest.importorskip("openmm")
     from evb_openmm.openmm_engine import MappingEngine
@@ -92,6 +104,7 @@ def test_close_attack_does_not_create_a_lennard_jones_wall() -> None:
     assert abs(float(energies[1] - energies[0])) < 1500.0
 
 
+@needs_water_system
 def test_heavy_atom_restraint_keeps_the_nucleophile_near_phosphorus() -> None:
     pytest.importorskip("openmm")
     from openmm import unit
@@ -117,6 +130,7 @@ def test_heavy_atom_restraint_keeps_the_nucleophile_near_phosphorus() -> None:
     assert geometry["r_ps"] < 4.0
 
 
+@needs_enzyme_system
 def test_enzyme_repairs_spectator_proton_torsion() -> None:
     built = protocol.build_system("enzyme")
     transferred = built.reactive.topology_index["transferred_h"]
@@ -160,6 +174,7 @@ def test_archived_enzyme_fit_is_rejected() -> None:
         protocol.assert_not_archived_fit(shifts, amplitudes, specification)
 
 
+@needs_water_system
 def test_openmm_reactant_window_has_four_finite_energies() -> None:
     pytest.importorskip("openmm")
     report = protocol.check_mapping("water", "CPU")

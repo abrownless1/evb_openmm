@@ -3,12 +3,17 @@ from __future__ import annotations
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from evb_openmm.audit import Severity, audit_q6_directory
 from evb_openmm.q6convert import convert_q6_system
 from evb_openmm.q6io import parse_q6_fep, read_q_topology_numeric
 
 WATER_DIRECTORY = Path(__file__).parents[1] / "evb_water"
+pytestmark = pytest.mark.skipif(
+    not (WATER_DIRECTORY / "wat_test.top").is_file(),
+    reason="evb_water inputs are local and are not in the repository",
+)
 
 
 def test_ptp1b_water_fep_parses_hash_comments_and_conserves_charge() -> None:

@@ -19,6 +19,10 @@ from evb_openmm.q6boundary import (  # noqa: E402
 )
 
 WATER_TOPOLOGY = Path(__file__).parents[1] / "evb_water" / "wat_test.top"
+needs_water_topology = pytest.mark.skipif(
+    not WATER_TOPOLOGY.is_file(),
+    reason="evb_water inputs are local and are not in the repository",
+)
 
 
 def _system(*masses: float, states: int = 1) -> EVBSystem:
@@ -31,6 +35,7 @@ def _system(*masses: float, states: int = 1) -> EVBSystem:
     )
 
 
+@needs_water_topology
 def test_topology_sphere_record_is_read() -> None:
     boundary = read_q6_topology_boundary(WATER_TOPOLOGY)
     assert boundary.solute_atoms == 25
@@ -49,6 +54,7 @@ def test_default_surface_parameters_round_to_the_q_log() -> None:
     assert round(alpha, 2) == 0.35
 
 
+@needs_water_topology
 def test_openmm_surface_energy_matches_the_q_expression() -> None:
     system = _system(12.0, 16.0)
     sphere = read_q6_topology_boundary(WATER_TOPOLOGY).sphere

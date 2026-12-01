@@ -21,8 +21,13 @@ from evb_openmm.q6longrange import (  # noqa: E402
 )
 
 WATER_TOPOLOGY = Path(__file__).parents[1] / "evb_water" / "wat_test.top"
+needs_water_topology = pytest.mark.skipif(
+    not WATER_TOPOLOGY.is_file(),
+    reason="evb_water inputs are local and are not in the repository",
+)
 
 
+@needs_water_topology
 def test_charge_groups_match_the_topology_count() -> None:
     groups = read_q6_charge_groups(WATER_TOPOLOGY)
     assert len(groups.atoms) == 1132
@@ -97,6 +102,7 @@ def test_lrf_of_two_separated_charges_is_the_coulomb_energy() -> None:
     assert actual.mapping_energy - plain.mapping_energy == pytest.approx(332.0 / 20.0, abs=1e-5)
 
 
+@needs_water_topology
 def test_water_dipole_uses_the_last_topology_bond_and_angle() -> None:
     bond_length, angle = water_library_geometry(WATER_TOPOLOGY)
     assert bond_length == pytest.approx(1.5183)
